@@ -53,6 +53,46 @@ void get_adc_callback(const char* args)
     printf("%f\n", voltage_V);
 }
 
+
+void get_temp_callback(const char* args)
+{
+    float temp_C = adc_task_read_temperature();
+    printf("%f\n", temp_C);
+}
+
+void tm_start_callback(const char* args)
+{
+    adc_task_set_state(ADC_TASK_STATE_RUN);
+}
+
+void tm_stop_callback(const char* args)
+{
+    adc_task_set_state(ADC_TASK_STATE_IDLE);
+}
+
+void help_callback(const char* args);
+void mem_callback(const char* args);
+void wmem_callback(const char* args);
+
+
+api_t device_api[] =
+{
+    {"version", version_callback, "get device name and firmware version"},
+    {"on", led_on_callback, "turn LED on"},
+    {"off", led_off_callback, "turn LED off"},
+    {"blink", led_blink_callback, "make LED blink"},
+    {"set_period", led_blink_set_period_ms_callback, "set blink period in milliseconds"},
+    {"help", help_callback, "print commands description"},
+    {"mem", mem_callback, "read memory: mem <hex_addr>"},
+    {"wmem", wmem_callback, "write memory: wmem <hex_addr> <hex_val>"},
+    {"get_adc", get_adc_callback, "get voltage from ADC channel 0 (GPIO 26)"},
+    {"get_temp", get_temp_callback, "get RP2040 internal temperature"},
+    {"tm_start", tm_start_callback, "start streaming telemetry data"},
+    {"tm_stop", tm_stop_callback, "stop streaming telemetry data"},
+
+    {NULL, NULL, NULL}, 
+};
+
 void help_callback(const char* args) {
     int i = 0;
 
@@ -93,42 +133,6 @@ void wmem_callback(const char* args)
 
     printf("Wrote 0x%08X to 0x%08X\n", value, addr);
 }
-
-void get_temp_callback(const char* args)
-{
-    float temp_C = adc_task_read_temperature();
-    printf("%f\n", temp_C);
-}
-
-void tm_start_callback(const char* args)
-{
-    adc_task_set_state(ADC_TASK_STATE_RUN);
-}
-
-void tm_stop_callback(const char* args)
-{
-    adc_task_set_state(ADC_TASK_STATE_IDLE);
-}
-
-api_t device_api[] =
-{
-    {"version", version_callback, "get device name and firmware version"},
-    {"on", led_on_callback, "turn LED on"},
-    {"off", led_off_callback, "turn LED off"},
-    {"blink", led_blink_callback, "make LED blink"},
-    {"set_period", led_blink_set_period_ms_callback, "set blink period in milliseconds"},
-    {"help", help_callback, "print commands description"},
-    {"mem", mem_callback, "read memory: mem <hex_addr>"},
-    {"wmem", wmem_callback, "write memory: wmem <hex_addr> <hex_val>"},
-    {"get_adc", get_adc_callback, "get voltage from ADC channel 0 (GPIO 26)"},
-    {"get_temp", get_temp_callback, "get RP2040 internal temperature"},
-    {"tm_start", tm_start_callback, "start streaming telemetry data"},
-    {"tm_stop", tm_stop_callback, "stop streaming telemetry data"},
-
-    {NULL, NULL, NULL}, 
-};
-
-
 
 int main()
 {
