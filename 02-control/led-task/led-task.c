@@ -33,7 +33,7 @@ void led_task_handle(void)
             break;
 
         case LED_STATE_BLINK:
-            // Неблокирующее мигание
+            
             if (time_us_64() > led_ts)
             {
                 led_ts = time_us_64() + (LED_BLINK_PERIOD_US / 2);

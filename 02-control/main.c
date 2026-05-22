@@ -3,7 +3,6 @@
 #include "stdio-task/stdio-task.h"
 #include "protocol-task/protocol-task.h"
 #include "led-task/led-task.h"
-#include "adc-task/adc-task.h"
 
 
 #define DEVICE_NAME  "RP2040 Control Device"
@@ -48,17 +47,10 @@ void led_blink_set_period_ms_callback(const char* args)
 }
 
 
-void help_callback(const char* args);
 
+void help_callback(const char* args);
 void mem_callback(const char* args);
 void wmem_callback(const char* args);
-
-void get_adc_callback(const char* args)
-{
-
-    float voltage_V = adc_task_read_voltage();
-    printf("%f\n", voltage_V);
-}
 
 api_t device_api[] =
 {
@@ -70,16 +62,15 @@ api_t device_api[] =
     {"help", help_callback, "print commands description"},
     {"mem", mem_callback, "read memory: mem <hex_addr>"},
     {"wmem", wmem_callback, "write memory: wmem <hex_addr> <hex_val>"},
-    {"get_adc", get_adc_callback, "measure voltage on GPIO 26"},
 
-    {NULL, NULL, NULL},  // Маркер конца массива
+    {NULL, NULL, NULL}, 
 };
 
 void help_callback(const char* args) {
     int i = 0;
 
     while (device_api[i].command_name != NULL) {
-        printf("Команда '%s': '%s'\n",
+        printf("РљРѕРјР°РЅРґР° '%s': '%s'\n",
                 device_api[i].command_name,
                 device_api[i].command_help);
         i++;
@@ -121,7 +112,7 @@ int main()
     stdio_task_init();
     protocol_task_init(device_api);
     led_task_init();
-    adc_task_init();
+
 
     while (1)
     {

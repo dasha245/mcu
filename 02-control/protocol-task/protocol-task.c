@@ -1,15 +1,16 @@
 #include "protocol-task.h"
-#include <stdio.h>
-#include <string.h>
+#include "stdio.h"
+#include "string.h"
+#include "pico/stdlib.h"
 
-static api_t* api = NULL;
+static api_t* api = {0};
 static int commands_count = 0;
 
-void protocol_task_init(api_t* api_array)
+void protocol_task_init(api_t* device_api)
 {
-    api = api_array;
+    api = device_api;
     commands_count = 0;
-
+    
     while (api[commands_count].command_name != NULL)
     {
         commands_count++;
@@ -24,10 +25,10 @@ void protocol_task_handle(char* command_string)
     }
 
 
-    const char* command_name = command_string;
-    const char* command_args = NULL;
+const char* command_name = command_string;
+const char* command_args = NULL;
 
-    char* space_symbol = strchr(command_string, ' ');
+char* space_symbol = strchr(command_string, ' ');
 
     if (space_symbol)
     {
@@ -41,7 +42,7 @@ void protocol_task_handle(char* command_string)
 
     printf("Command: '%s', Args: '%s'\n", command_name, command_args);
 
-    for (int i = 0; i < commands_count; i++)
+for (int i = 0; i < commands_count; i++)
     {
         if (strcmp(command_name, api[i].command_name) == 0)
         {
@@ -51,4 +52,6 @@ void protocol_task_handle(char* command_string)
     }
 
     printf("Error: Unknown command '%s'\n", command_name);
+
+    return;
 }
